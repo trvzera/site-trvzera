@@ -3,7 +3,6 @@ export const catalogo = {
   preVisualizacao: true,
   whatsapp: '', // DDI + DDD + número, só dígitos.
   acrescimoPercentual: 80, // Padrão sobre o custo. Peças podem usar até 100% antes de promoções.
-  minutosExtrasPlaBranco: 180,
   custos: {
     filamentosPorKg: { PLA: 100, 'PLA fosco': 120 },
     potenciaMediaWatts: 120,
@@ -53,6 +52,32 @@ export const produtos = [
     filamentos: [{ tipo: 'PLA', cor: 'Branco', gramas: 134 }],
     minutosImpressao: 492,
     minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
+  },
+  {
+    id: 'low-poly-cubone-skull', nome: 'Low Poly Cubone Skull', categoria: 'decoracao',
+    descricao: 'Crânio decorativo do Cubone, de Pokémon, com formas geométricas em estilo low poly.',
+    foto: 'cubone-cranio.webp',
+    alt: 'Crânio branco do Cubone com facetas geométricas, segurado à luz natural',
+    fotosExtras: [
+      { foto: 'cubone-cranio-impressora.webp', alt: 'Crânio branco do Cubone sobre a mesa da impressora 3D' },
+      { foto: 'cubone-cranio-mesa.webp', alt: 'Crânio branco do Cubone sobre uma mesa ao lado de flores' },
+    ],
+    tags: ['Pokémon', 'Cubone', 'Crânio', 'Low poly', 'Jogos'],
+    filamentos: [{ tipo: 'PLA', cor: 'Branco', gramas: 488 }],
+    minutosImpressao: 792,
+    minutosTrabalho: 10, // Estimativa de trabalho manual para a prévia.
+  },
+  {
+    id: 'the-ancestral-pact-ymir', nome: 'The Ancestral Pact — Ymir and the Earth Demon', categoria: 'decoracao',
+    descricao: 'Diorama de Attack on Titan com Ymir e o Demônio da Terra entre árvores retorcidas.',
+    foto: 'the-ancestral-pact-ymir.webp',
+    alt: 'Diorama cinza de Ymir diante de uma criatura com chifres, sobre uma base circular entre árvores',
+    fotoInteira: true,
+    tags: ['Attack on Titan', 'AoT', 'Shingeki no Kyojin', 'Ymir', 'Anime', 'Diorama'],
+    coresPersonalizaveis: true,
+    filamentos: [{ tipo: 'PLA', cor: 'Cinza', gramas: 225 }],
+    minutosImpressao: 696,
+    minutosTrabalho: 10, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'emblema-formula-1', nome: 'Emblema de Fórmula 1', categoria: 'decoracao',

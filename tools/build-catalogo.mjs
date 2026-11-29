@@ -38,7 +38,7 @@ const ficha = produtos.map(produto => {
 
 function card(produto, index) {
   const { nome, categoria, descricao, foto, alt, fotosExtras = [], medidas, filamentos, exemplo, valores, precoReferencia,
-    tags = [], coresPersonalizaveis } = produto;
+    tags = [], coresPersonalizaveis, fotoInteira } = produto;
   const valor = moeda.format(valores.preco);
   const temReferencia = Number.isFinite(precoReferencia) && precoReferencia > valores.preco;
   const referencia = temReferencia ? `<span class="product-price-reference">De <s>${html(moeda.format(precoReferencia))}</s></span>` : '';
@@ -60,7 +60,7 @@ function card(produto, index) {
   return `<div class="product-item" data-category="${html(categoria)}" data-search="${html(termos.join(' '))}" data-reveal>
           <article class="product-card glass-surface" aria-labelledby="${titulo}">
             <div class="product-media">
-              <img class="product-photo" src="${caminhoFoto(foto)}" alt="${html(alt)}" width="720" height="540"${index > 2 ? ' loading="lazy"' : ''} decoding="async">${galeria}
+              <img class="product-photo${fotoInteira ? ' product-photo-contain' : ''}" src="${caminhoFoto(foto)}" alt="${html(alt)}" width="720" height="540"${index > 2 ? ' loading="lazy"' : ''} decoding="async">${galeria}
             </div>
             <div class="product-body">
               <div class="product-meta"><span>${html(titulos.get(categoria))}</span>${exemplo ? '<span>Exemplo</span>' : ''}${temReferencia ? '<span class="product-offer">Promoção</span>' : ''}</div>

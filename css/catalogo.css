@@ -42,6 +42,7 @@
 .product-card { display: flex; flex-direction: column; min-width: 0; border-radius: 24px; transition: border-color var(--hover-duration) ease, box-shadow var(--motion-duration) ease, transform var(--motion-duration) var(--ease); }
 .product-media { position: relative; overflow: hidden; border-radius: 23px 23px 0 0; background: var(--accent-tint); }
 .product-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .48s var(--ease); }
+.product-photo-contain { object-fit: contain; padding: 6px; }
 .product-gallery { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; padding: 2px; border: 1px solid var(--glass-border); border-radius: 99px; background: var(--surface); box-shadow: var(--glass-shadow); }
 .product-gallery a { display: grid; place-items: center; min-width: 30px; min-height: 30px; border-radius: 50%; color: var(--secondary); transition: background-color var(--hover-duration) ease, color var(--hover-duration) ease; }
 .product-gallery a::before { content: ''; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
