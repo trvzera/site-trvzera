@@ -114,6 +114,17 @@ export const produtos = [
     minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
   },
   {
+    id: 'meccha-chameleon', nome: 'Meccha Chameleon — Kit de miniaturas', categoria: 'decoracao',
+    descricao: 'Conjunto com nove miniaturas em PLA branco, com oito poses diferentes e uma figura em repouso.',
+    foto: 'meccha-chameleon.webp',
+    alt: 'Nove miniaturas brancas de Meccha Chameleon em poses variadas sobre uma mesa de madeira',
+    fotoInteira: true,
+    tags: ['Meccha Chameleon', 'Mecha Chameleon', 'Jogos', 'Miniaturas', 'Kit'],
+    filamentos: [{ tipo: 'PLA', cor: 'Branco', gramas: 50 }],
+    minutosImpressao: 354,
+    minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
+  },
+  {
     id: 'suporte-arco', nome: 'Suporte Arco', categoria: 'mesa', exemplo: true,
     descricao: 'Suporte de mesa para celular, com abertura para o cabo de carregamento.',
     foto: 'suporte-arco.webp', alt: 'Suporte azul para celular, com abertura para o cabo',
