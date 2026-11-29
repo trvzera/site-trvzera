@@ -152,6 +152,23 @@ export const produtos = [
     minutosImpressao: 240,
   },
   {
+    id: 'wibble-vertical', nome: 'Wibble Aesthetic Laptop Stand — Vertical', categoria: 'mesa',
+    descricao: 'Suporte vertical de PLA para guardar o notebook fechado. Meça a espessura do aparelho com a capa, se usar, antes de escolher a abertura. Notebook ilustrativo.',
+    foto: 'wibble-vertical.webp',
+    alt: 'Suportes verticais ondulados em azul, laranja e preto, com um notebook no suporte laranja',
+    tags: ['Wibble', 'Notebook', 'Laptop', 'Suporte vertical', 'MacBook', 'Organização'],
+    coresPersonalizaveis: true,
+    coresDaFoto: ['Azul', 'Laranja', 'Preto'],
+    variantes: [
+      { nome: '13 mm', filamentos: [{ tipo: 'PLA', gramas: 280 }], minutosImpressao: 318 },
+      { nome: '15 mm', filamentos: [{ tipo: 'PLA', gramas: 274 }], minutosImpressao: 324 },
+      { nome: '17 mm', filamentos: [{ tipo: 'PLA', gramas: 276 }], minutosImpressao: 324 },
+      { nome: '19 mm', filamentos: [{ tipo: 'PLA', gramas: 279 }], minutosImpressao: 324 },
+      { nome: '21 mm', filamentos: [{ tipo: 'PLA', gramas: 284 }], minutosImpressao: 324 },
+      { nome: '25 mm', filamentos: [{ tipo: 'PLA', gramas: 297 }], minutosImpressao: 342 },
+    ],
+  },
+  {
     id: 'suporte-arco', nome: 'Suporte Arco', categoria: 'mesa', exemplo: true,
     descricao: 'Suporte de mesa para celular, com abertura para o cabo de carregamento.',
     foto: 'suporte-arco.webp', alt: 'Suporte azul para celular, com abertura para o cabo',

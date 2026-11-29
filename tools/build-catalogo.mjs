@@ -33,19 +33,45 @@ function pedido(mensagem, { exemplo = false, personalizado = false } = {}) {
 const titulos = new Map(categorias.map(({ id, nome }) => [id, nome]));
 const ficha = produtos.map(produto => {
   if (!titulos.has(produto.categoria)) throw new Error(`Categoria desconhecida em ${produto.nome}`);
-  return { ...produto, valores: calcularPreco(produto, catalogo) };
+  const variantes = produto.variantes?.map(variante => ({
+    ...variante, valores: calcularPreco({ ...produto, ...variante }, catalogo),
+  }));
+  const valores = variantes?.length
+    ? variantes.reduce((menor, variante) => variante.valores.preco < menor.preco ? variante.valores : menor, variantes[0].valores)
+    : calcularPreco(produto, catalogo);
+  return { ...produto, variantes, valores };
 });
 
+function mensagemPedido(nome, valor, coresPersonalizaveis) {
+  const pedidoDeCor = coresPersonalizaveis ? '\nCores de preferência:' : '';
+  return `Olá, trvzera! Tenho interesse em encomendar ${nome} (${valor} por unidade). Qual é o prazo de produção?\nQuantidade:${pedidoDeCor}\nCEP para calcular o frete:`;
+}
+
+function pedidosPorVariante(nome, variantes, { exemplo, coresPersonalizaveis }) {
+  return `<details class="product-variants">
+              <summary class="catalog-button order-button">Ver aberturas e preços <span aria-hidden="true">↓</span></summary>
+              <ul class="product-variant-list" aria-label="Aberturas disponíveis">
+                ${variantes.map(variante => {
+                  const preco = moeda.format(variante.valores.preco);
+                  const abertura = `Abertura de ${variante.nome}`;
+                  const mensagem = mensagemPedido(`${nome} — ${abertura.toLowerCase()}`, preco, coresPersonalizaveis);
+                  return `<li><div class="product-variant-price"><strong>${html(abertura)}</strong><span>${html(preco)}</span></div>${pedido(mensagem, { exemplo })}</li>`;
+                }).join('\n                ')}
+              </ul>
+            </details>`;
+}
+
 function card(produto, index) {
-  const { nome, categoria, descricao, foto, alt, fotosExtras = [], medidas, filamentos, exemplo, valores, precoReferencia,
-    tags = [], coresPersonalizaveis, fotoInteira } = produto;
+  const { nome, categoria, descricao, foto, alt, fotosExtras = [], medidas, filamentos = [], exemplo, valores, precoReferencia,
+    tags = [], coresPersonalizaveis, coresDaFoto, fotoInteira, variantes = [] } = produto;
   const valor = moeda.format(valores.preco);
   const temReferencia = Number.isFinite(precoReferencia) && precoReferencia > valores.preco;
   const referencia = temReferencia ? `<span class="product-price-reference">De <s>${html(moeda.format(precoReferencia))}</s></span>` : '';
-  const cores = [...new Set(filamentos.map(({ cor }) => cor))].join(' · ');
-  const pedidoDeCor = coresPersonalizaveis ? '\nCores de preferência:' : '';
-  const frase = `Olá, trvzera! Tenho interesse em encomendar ${nome} (${valor} por unidade). Qual é o prazo de produção?\nQuantidade:${pedidoDeCor}\nCEP para calcular o frete:`;
-  const termos = [nome, descricao, titulos.get(categoria), cores, ...tags];
+  const cores = [...new Set(coresDaFoto ?? filamentos.map(({ cor }) => cor))].join(' · ');
+  const precoPrefixo = variantes.length ? 'A partir de ' : temReferencia ? 'Por ' : '';
+  const acao = variantes.length ? pedidosPorVariante(nome, variantes, { exemplo, coresPersonalizaveis })
+    : pedido(mensagemPedido(nome, valor, coresPersonalizaveis), { exemplo });
+  const termos = [nome, descricao, titulos.get(categoria), cores, ...tags, ...variantes.map(({ nome }) => nome)];
   if (temReferencia) termos.push('Promoção', 'Oferta');
   if (coresPersonalizaveis) termos.push('Cores personalizáveis', 'Personalização');
   const titulo = `produto-${html(produto.id)}`;
@@ -67,8 +93,8 @@ function card(produto, index) {
               <h3 id="${titulo}">${html(nome)}</h3>
               <p class="product-description">${html(descricao)}</p>${dimensoes}
               <p class="product-colors"><span>${coresPersonalizaveis ? 'Cores da foto' : 'Cores da peça'}</span>${html(cores)}${notaDeCor}</p>
-              <div class="product-price">${referencia}<strong>${temReferencia ? 'Por ' : ''}${html(valor)}</strong><span>por unidade · frete à parte</span></div>
-              ${pedido(frase, { exemplo })}
+              <div class="product-price">${referencia}<strong>${precoPrefixo}${html(valor)}</strong><span>por unidade · frete à parte</span></div>
+              ${acao}
             </div>
           </article>
           </div>`;
@@ -98,9 +124,12 @@ for (const [marca, conteudo] of Object.entries(substituicoes)) {
   pagina = pagina.replace(trecho, (_, inicio, fim) => `${inicio}\n          ${conteudo}\n          ${fim}`);
 }
 await writeFile(arquivo, pagina);
-console.table(ficha.map(({ nome, valores }) => ({
-  produto: nome,
-  impressaoMin: valores.minutosImpressaoConsiderados,
-  custo: moeda.format(valores.custo),
-  venda: moeda.format(valores.preco),
-})));
+console.table(ficha.flatMap(({ nome, valores, variantes }) => {
+  const opcoes = variantes?.length ? variantes : [{ valores }];
+  return opcoes.map(opcao => ({
+    produto: opcao.nome ? `${nome} — ${opcao.nome}` : nome,
+    impressaoMin: opcao.valores.minutosImpressaoConsiderados,
+    custo: moeda.format(opcao.valores.custo),
+    venda: moeda.format(opcao.valores.preco),
+  }));
+}));

@@ -63,12 +63,16 @@
 .product-price strong { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.025em; }
 .product-price > span { color: var(--secondary); font-size: .75rem; }
 .product-price > .product-price-reference { margin-bottom: 3px; font-size: .875rem; }
-.request-preview, .order-button { width: 100%; }
+.request-preview, .order-button, .product-variants { width: 100%; }
 .order-button { margin-top: 5px; background: var(--accent-tint); color: var(--link-blue); border-color: var(--border); }
-.request-preview summary { cursor: pointer; list-style: none; }
-.request-preview summary::-webkit-details-marker { display: none; }
-.request-preview summary span { transition: transform var(--hover-duration) ease; }
-.request-preview[open] summary span { transform: rotate(180deg); }
+.request-preview > summary, .product-variants > summary { cursor: pointer; list-style: none; }
+.request-preview > summary::-webkit-details-marker, .product-variants > summary::-webkit-details-marker { display: none; }
+.request-preview > summary span, .product-variants > summary span { transition: transform var(--hover-duration) ease; }
+.request-preview[open] > summary span, .product-variants[open] > summary span { transform: rotate(180deg); }
+.product-variant-list { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.product-variant-list li { padding: 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.product-variant-price { display: flex; justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; font-size: .875rem; }
+.product-variant-price span { color: var(--secondary); white-space: nowrap; }
 .request-message { margin-top: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: .875rem; line-height: 1.45; }
 .request-message p { white-space: pre-line; }
 .request-message small { display: block; margin-top: 8px; color: var(--secondary); }

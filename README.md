@@ -36,6 +36,8 @@ Edite o preço por kg dos filamentos, a potência média da impressora, o custo 
 
 O campo `tags` aceita termos adicionais para a busca, que também considera nome, descrição, categoria e cor. Com `coresPersonalizaveis: true`, o card informa que outras cores podem ser solicitadas e a mensagem do WhatsApp inclui um campo de preferência.
 
+Em peças com aberturas diferentes, use `variantes` com um nome, filamentos e tempo de impressão por abertura. O catálogo exibe o menor preço no card e inclui a abertura escolhida na mensagem de pedido.
+
 Rode `npm run catalogo` depois de editar os dados. O comando recalcula os preços, mostra a tabela de custo e venda no terminal e grava os cards, categorias e mensagens no HTML. O build principal também atualiza o catálogo. O navegador recebe os preços prontos, e a hospedagem pode servir a pasta `produtos/` como página estática. Os arquivos `catalogo/` e `tools/` são usados para manutenção local e podem ficar fora da publicação se você quiser manter os custos internos.
 
 Os exemplos têm `exemplo: true`, os valores são fictícios e `preVisualizacao` está ligada. Para abrir os pedidos, substitua os exemplos, preencha `whatsapp` com DDI, DDD e número usando só dígitos, mude `preVisualizacao` para `false` e gere o HTML. Peças de exemplo continuam sem link de compra. As demais abrem o WhatsApp com o nome, o preço unitário e campos para quantidade e CEP. A produção começa após a confirmação do pedido. Prazo, frete e pagamento são combinados na conversa. O botão de orçamento personalizado prepara uma mensagem com os campos de ideia, tamanho, cor, quantidade e CEP.
