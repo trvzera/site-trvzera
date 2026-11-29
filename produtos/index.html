@@ -1,11 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=../index.html#links">
-  <meta name="robots" content="noindex">
-  <title>trvzera. — Meu espaço pessoal</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Peças impressas em 3D sob encomenda. Conheça o catálogo do trvzera. e solicite seu pedido pelo WhatsApp.">
+  <!-- Preview robots:start -->
+          <meta name="robots" content="noindex">
+          <!-- Preview robots:end -->
+  <title>Catálogo 3D · trvzera.</title>
+  <link rel="icon" href="../assets/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="preload" href="../fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/sf-pro-display-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <script id="theme-init">(()=>{let e,t;try{e=localStorage.getItem("theme"),t=localStorage.getItem("motion")}catch{}const o=e?e==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=o?"dark":"light",t==="off"&&(document.documentElement.dataset.motion="off")})();</script>
+  <link rel="stylesheet" href="../css/site.min.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+  <script src="../js/catalogo.js" defer></script>
+  <script src="../js/main.min.js" defer></script>
 </head>
-<body><p>Meu espaço pessoal agora está em uma única página. <a href="../index.html#links">Ir para o site</a>.</p></body>
+<body class="catalog-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../index.html" aria-label="trvzera. — Site pessoal">trvzera<span>.</span></a>
+      <nav id="site-navigation" aria-label="Navegação principal">
+        <a href="#pecas" aria-current="location">Produtos</a>
+        <a href="#encomendas">Encomendas</a>
+        <a href="../index.html">Site pessoal</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+  <div class="site-menu">
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" hidden>
+      <span class="sr-only" data-menu-label>Menu</span>
+      <span class="lottie-icon menu-motion-icon" data-lottie="hamburger" aria-hidden="true"><span class="lottie-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h16"/><path d="M4 12h16"/></svg></span><span class="lottie-stage"></span></span>
+    </button>
+    <div class="menu-panel" id="menu-panel" hidden>
+      <div class="menu-navigation-slot"></div>
+      <p class="menu-panel-title">Do seu jeito.</p>
+      <button class="menu-setting-button" id="theme-toggle" type="button" aria-label="Tema claro. Ativar tema escuro" title="Ativar tema escuro">
+        <span data-theme-label>Tema claro</span>
+        <span class="theme-motion-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 13A8.6 8.6 0 0 1 11 3.2 8.6 8.6 0 1 0 20.8 13Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></span>
+      </button>
+      <button class="menu-setting-button" id="motion-toggle" type="button" role="switch" aria-checked="true"><span data-motion-label>Animações</span><span class="lottie-icon motion-switch-icon" data-lottie="toggle" aria-hidden="true"><span class="lottie-fallback toggle-fallback"></span><span class="lottie-stage"></span></span></button>
+    </div>
+  </div>
+  <main id="conteudo">
+    <section class="catalog-hero catalog-wrap glass-surface" id="inicio" aria-labelledby="catalog-title">
+      <div class="catalog-hero-copy" data-reveal>
+        <p class="eyebrow">IMPRESSÃO 3D SOB ENCOMENDA</p>
+        <h1 id="catalog-title">Peças em 3D para o seu dia a dia<span>.</span></h1>
+        <p>Do suporte de mesa ao presente personalizado. Escolha uma peça e combine os detalhes comigo pelo WhatsApp.</p>
+        <div class="catalog-hero-actions">
+          <a class="catalog-button catalog-button-primary" href="#pecas">Explorar as peças <span class="link-motion-icon lottie-icon" data-lottie="arrow" data-arrow-direction="down" aria-hidden="true"><span class="lottie-fallback">↓</span><span class="lottie-stage"></span></span></a>
+          <a class="text-link" href="#encomendas">Como encomendar <span class="link-motion-icon lottie-icon" data-lottie="arrow" data-arrow-direction="down" aria-hidden="true"><span class="lottie-fallback">↓</span><span class="lottie-stage"></span></span></a>
+        </div>
+      </div>
+      <div class="catalog-hero-art">
+        <img src="../assets/images/catalogo/vitrine.webp" alt="" width="920" height="660" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+    <div class="catalog-wrap" data-scroll-layout>
+      <!-- Preview notice:start -->
+          <p class="catalog-preview-note glass-surface"><strong>Prévia do catálogo.</strong> Os preços são estimativas. As peças marcadas como “Exemplo” são ilustrativas. Pedidos ainda não estão disponíveis.</p>
+          <!-- Preview notice:end -->
+      <div class="catalog-layout" id="pecas">
+        <aside class="catalog-sidebar glass-surface" id="catalog-sidebar" hidden>
+          <h2>Categorias</h2>
+          <nav class="category-list" aria-label="Categorias do catálogo">
+            <!-- Category filters:start -->
+          <button type="button" data-filter="todas" aria-controls="product-grid" aria-pressed="true">
+            <span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><rect x="14" y="14" width="6.5" height="6.5" rx="1"/></svg></span>
+            <span class="category-name">Todas as peças</span><span class="category-count" aria-hidden="true">9</span>
+          </button>
+          <button type="button" data-filter="mesa" aria-controls="product-grid" aria-pressed="false">
+            <span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/></svg></span>
+            <span class="category-name">Mesa e setup</span><span class="category-count" aria-hidden="true">4</span>
+          </button>
+          <button type="button" data-filter="decoracao" aria-controls="product-grid" aria-pressed="false">
+            <span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6m-5 0v5c0 2-4 3.5-4 7a5 5 0 0 0 2 4h8a5 5 0 0 0 2-4c0-3.5-4-5-4-7V4"/></svg></span>
+            <span class="category-name">Decoração</span><span class="category-count" aria-hidden="true">4</span>
+          </button>
+          <button type="button" data-filter="personalizados" aria-controls="product-grid" aria-pressed="false">
+            <span class="category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4h8l8.5 8.5a2 2 0 0 1 0 3l-4.5 4.5a2 2 0 0 1-3 0L4 12V4Z"/><circle cx="8.4" cy="8.4" r="1"/></svg></span>
+            <span class="category-name">Personalizados</span><span class="category-count" aria-hidden="true">1</span>
+          </button>
+          <!-- Category filters:end -->
+          </nav>
+        </aside>
+        <section class="catalog-products" aria-labelledby="products-title">
+          <div class="section-heading catalog-section-heading" data-reveal>
+            <h2 id="products-title">Todas as peças</h2>
+            <p id="product-count" aria-live="polite"></p>
+          </div>
+          <div class="catalog-search" role="search" aria-label="Busca do catálogo" hidden>
+            <label for="product-search">Buscar produtos</label>
+            <div class="catalog-search-field glass-surface">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+              <input id="product-search" type="search" placeholder="Nome, tema ou cor" aria-controls="product-grid" autocomplete="off">
+            </div>
+            <div class="catalog-search-tags" role="group" aria-label="Tags sugeridas">
+              <button type="button" data-search-tag="F1" aria-pressed="false">Fórmula 1</button>
+              <button type="button" data-search-tag="Ordem Paranormal" aria-pressed="false">Ordem Paranormal</button>
+              <button type="button" data-search-tag="Outer Wilds" aria-pressed="false">Outer Wilds</button>
+              <button type="button" data-search-tag="Promoção" aria-pressed="false">Promoções</button>
+            </div>
+          </div>
+          <p class="catalog-empty glass-surface" id="product-empty" hidden>Nenhuma peça encontrada. Tente outro termo ou categoria.</p>
+          <div class="catalog-grid" id="product-grid">
+            <!-- Product cards:start -->
+          <div class="product-item" data-category="decoracao" data-search="Tamboril de Outer Wilds Escultura decorativa do tamboril (Anglerfish) de Outer Wilds, com base de exposição e hastes pretas. Decoração Branco · Preto Outer Wilds Anglerfish Jogos Esculturas Promoção Oferta" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-peixe-pescador-outer-wilds">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/peixe-pescador-outer-wilds.webp" alt="Vista em três quartos do esqueleto branco do tamboril sobre uma base com hastes pretas" width="720" height="540" decoding="async">
+              <div class="product-gallery" role="group" aria-label="Fotos de Tamboril de Outer Wilds">
+                <a href="../assets/images/catalogo/peixe-pescador-outer-wilds.webp" data-photo-alt="Vista em três quartos do esqueleto branco do tamboril sobre uma base com hastes pretas" aria-label="Ver foto 1 de 2" aria-current="true"></a>
+                <a href="../assets/images/catalogo/tamboril-outer-wilds-lateral.webp" data-photo-alt="Vista lateral do tamboril, mostrando a cabeça, a cauda e a base inteira" aria-label="Ver foto 2 de 2"></a>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Decoração</span><span class="product-offer">Promoção</span></div>
+              <h3 id="produto-peixe-pescador-outer-wilds">Tamboril de Outer Wilds</h3>
+              <p class="product-description">Escultura decorativa do tamboril (Anglerfish) de Outer Wilds, com base de exposição e hastes pretas.</p>
+              <p class="product-dimensions"><strong>Medidas</strong>40 cm de comprimento × 38 cm de altura</p>
+              <p class="product-colors"><span>Cores da peça</span>Branco · Preto</p>
+              <div class="product-price"><span class="product-price-reference">De <s>R$ 360,00</s></span><strong>Por R$ 299,99</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Tamboril de Outer Wilds (R$ 299,99 por unidade). Qual é o prazo de produção?
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="decoracao" data-search="Crânio do Carniçal de Morte Peça decorativa inspirada em Ordem Paranormal, com o símbolo da Morte na testa. Decoração Branco Ordem Paranormal RPG Crânio Cores personalizáveis Personalização" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-cranio-carnical-de-morte">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/cranio-carnical-de-morte.webp" alt="Crânio branco com aberturas nos olhos e no nariz e símbolo circular na testa" width="720" height="540" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Decoração</span></div>
+              <h3 id="produto-cranio-carnical-de-morte">Crânio do Carniçal de Morte</h3>
+              <p class="product-description">Peça decorativa inspirada em Ordem Paranormal, com o símbolo da Morte na testa.</p>
+              <p class="product-colors"><span>Cores da foto</span>Branco<small>Você pode pedir outras cores, conforme disponibilidade. Valor e prazo podem variar.</small></p>
+              <div class="product-price"><strong>R$ 96,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Crânio do Carniçal de Morte (R$ 96,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+Cores de preferência:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="decoracao" data-search="Emblema de Fórmula 1 Emblema decorativo de Fórmula 1 em relevo, com base para exposição na mesa ou na estante. Decoração Vermelho · Preto Fórmula 1 F1 Fórmula1 Automobilismo" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-emblema-formula-1">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/emblema-formula-1.webp" alt="Emblema vermelho da Fórmula 1 em relevo sobre uma base preta" width="720" height="540" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Decoração</span></div>
+              <h3 id="produto-emblema-formula-1">Emblema de Fórmula 1</h3>
+              <p class="product-description">Emblema decorativo de Fórmula 1 em relevo, com base para exposição na mesa ou na estante.</p>
+              <p class="product-colors"><span>Cores da peça</span>Vermelho · Preto</p>
+              <div class="product-price"><strong>R$ 49,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Emblema de Fórmula 1 (R$ 49,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="mesa" data-search="Suporte de fone de ouvido Suporte de mesa para deixar o fone à mão e organizar o setup. O fone da foto é ilustrativo. Mesa e setup Preto Headset Fone Suporte de mesa Organização Cores personalizáveis Personalização" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-suporte-de-fone">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/suporte-de-fone.webp" alt="Suporte preto de mesa com um fone de ouvido apoiado nele" width="720" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Mesa e setup</span></div>
+              <h3 id="produto-suporte-de-fone">Suporte de fone de ouvido</h3>
+              <p class="product-description">Suporte de mesa para deixar o fone à mão e organizar o setup. O fone da foto é ilustrativo.</p>
+              <p class="product-colors"><span>Cores da foto</span>Preto<small>Você pode pedir outras cores, conforme disponibilidade. Valor e prazo podem variar.</small></p>
+              <div class="product-price"><strong>R$ 49,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Suporte de fone de ouvido (R$ 49,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+Cores de preferência:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="mesa" data-search="Dragãozinho para setup Miniatura de um dragão adormecido, com patas e cauda pendentes para decorar a borda do setup. Mesa e setup Preto Dragão Miniatura Fantasia Decoração" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-dragaozinho-para-setup">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/dragaozinho-para-setup.webp" alt="Dragão preto adormecido com patas e cauda pendentes sobre a borda de uma impressora" width="720" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Mesa e setup</span></div>
+              <h3 id="produto-dragaozinho-para-setup">Dragãozinho para setup</h3>
+              <p class="product-description">Miniatura de um dragão adormecido, com patas e cauda pendentes para decorar a borda do setup.</p>
+              <p class="product-colors"><span>Cores da peça</span>Preto</p>
+              <div class="product-price"><strong>R$ 33,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Dragãozinho para setup (R$ 33,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="mesa" data-search="Suporte Arco Suporte de mesa para celular, com abertura para o cabo de carregamento. Mesa e setup Azul ardósia" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-suporte-arco">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/suporte-arco.webp" alt="Suporte azul para celular, com abertura para o cabo" width="720" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Mesa e setup</span><span>Exemplo</span></div>
+              <h3 id="produto-suporte-arco">Suporte Arco</h3>
+              <p class="product-description">Suporte de mesa para celular, com abertura para o cabo de carregamento.</p>
+              <p class="product-colors"><span>Cores da peça</span>Azul ardósia</p>
+              <div class="product-price"><strong>R$ 44,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Suporte Arco (R$ 44,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="decoracao" data-search="Vaso Onda Vaso texturizado para flores secas ou para decorar por si só. Decoração Lilás" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-vaso-onda">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/vaso-onda.webp" alt="Vaso lilás com textura ondulada e abertura no topo" width="720" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Decoração</span><span>Exemplo</span></div>
+              <h3 id="produto-vaso-onda">Vaso Onda</h3>
+              <p class="product-description">Vaso texturizado para flores secas ou para decorar por si só.</p>
+              <p class="product-colors"><span>Cores da peça</span>Lilás</p>
+              <div class="product-price"><strong>R$ 64,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Vaso Onda (R$ 64,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="personalizados" data-search="Chaveiro com nome Uma tag com argola, personalizável com um nome ou uma palavra curta. Personalizados Lilás · Azul marinho · Creme Cores personalizáveis Personalização" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-chaveiro-nome">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/chaveiro-nome.webp" alt="Duas tags com argolas, nas cores lilás e azul" width="720" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Personalizados</span><span>Exemplo</span></div>
+              <h3 id="produto-chaveiro-nome">Chaveiro com nome</h3>
+              <p class="product-description">Uma tag com argola, personalizável com um nome ou uma palavra curta.</p>
+              <p class="product-colors"><span>Cores da foto</span>Lilás · Azul marinho · Creme<small>Você pode pedir outras cores, conforme disponibilidade. Valor e prazo podem variar.</small></p>
+              <div class="product-price"><strong>R$ 21,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Chaveiro com nome (R$ 21,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+Cores de preferência:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <div class="product-item" data-category="mesa" data-search="Bandeja Pausa Bandeja rasa para guardar chaves, fones e outros objetos pequenos. Mesa e setup Cinza grafite" data-reveal>
+          <article class="product-card glass-surface" aria-labelledby="produto-bandeja-pausa">
+            <div class="product-media">
+              <img class="product-photo" src="../assets/images/catalogo/bandeja-pausa.webp" alt="Bandeja rasa cinza grafite, com bordas arredondadas" width="720" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="product-body">
+              <div class="product-meta"><span>Mesa e setup</span><span>Exemplo</span></div>
+              <h3 id="produto-bandeja-pausa">Bandeja Pausa</h3>
+              <p class="product-description">Bandeja rasa para guardar chaves, fones e outros objetos pequenos.</p>
+              <p class="product-colors"><span>Cores da peça</span>Cinza grafite</p>
+              <div class="product-price"><strong>R$ 52,00</strong><span>por unidade · frete à parte</span></div>
+              <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do pedido <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Tenho interesse em encomendar Bandeja Pausa (R$ 52,00 por unidade). Qual é o prazo de produção?
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+            </div>
+          </article>
+          </div>
+          <!-- Product cards:end -->
+          </div>
+        </section>
+      </div>
+      <section class="catalog-order glass-surface" id="encomendas" data-reveal aria-labelledby="order-title">
+        <div class="catalog-order-intro">
+          <h2 id="order-title">Como encomendar</h2>
+          <p>Quer outra cor, um nome ou uma peça diferente? Me conte o que você tem em mente para eu avaliar e montar um orçamento.</p>
+          <!-- Custom order:start -->
+          <details class="request-preview">
+              <summary class="catalog-button order-button">Prévia do orçamento <span aria-hidden="true">↓</span></summary>
+              <div class="request-message"><p>Olá, trvzera! Gostaria de um orçamento de impressão 3D sob encomenda.
+Ideia ou peça:
+Tamanho e cor:
+Quantidade:
+CEP para calcular o frete:</p><small>Mensagem de exemplo. Pedidos ainda não estão disponíveis.</small></div>
+            </details>
+          <!-- Custom order:end -->
+        </div>
+        <ol class="order-steps">
+          <li><h3>Escolha a peça</h3><p>O WhatsApp abre com o nome do produto na mensagem. Informe a quantidade e o CEP para receber o valor do frete.</p></li>
+          <li><h3>Combine o prazo</h3><p>Cada peça é produzida após a confirmação do pedido. A produção leva algum tempo e o prazo depende da peça e da fila de impressão.</p></li>
+          <li><h3>Receba sua encomenda</h3><p>O envio acontece depois da produção. O frete é calculado à parte pelo CEP de destino e confirmado junto com o total antes do pedido.</p></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer catalog-wrap">
+    <p>Feito por trvzera.</p>
+  </footer>
+  <a class="back-to-top" href="#inicio" aria-label="Voltar ao topo" hidden>
+    <span class="link-motion-icon lottie-icon" data-lottie="arrow" data-arrow-direction="up" aria-hidden="true"><span class="lottie-fallback">↑</span><span class="lottie-stage"></span></span>
+    <span class="back-to-top-label">Voltar ao topo</span>
+  </a>
+</body>
 </html>

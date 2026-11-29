@@ -127,9 +127,10 @@ html.photo-viewer-open { overflow: hidden; scrollbar-gutter: stable; }
 .competitive-games li { padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: .875rem; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 64px; padding: 20px 0 calc(96px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); font-size: .8125rem; color: var(--secondary); }
 /* Frosted surfaces share their material; text and cover art stay sharp. */
-.setup-card, .music-card, .tier-board, .tier-entry, .link-icon { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
+.glass-surface { border: 1px solid var(--glass-border); background: var(--surface); }
+.glass-surface, .setup-card, .music-card, .tier-board, .tier-entry, .link-icon { border-color: var(--glass-border); box-shadow: var(--glass-shadow); }
 @supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
-  .setup-card, .music-card, .tier-board, .tier-entry, .link-icon { background: var(--glass-fill); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); }
+  .glass-surface, .setup-card, .music-card, .tier-board, .tier-entry, .link-icon { background: var(--glass-fill); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); }
   .tier-entry { backdrop-filter: blur(12px) saturate(125%); -webkit-backdrop-filter: blur(12px) saturate(125%); }
   .social-link-portfolio .link-icon { background: linear-gradient(145deg, var(--accent-tint), transparent), var(--glass-fill); }
 }
@@ -185,9 +186,20 @@ html.photo-viewer-open { overflow: hidden; scrollbar-gutter: stable; }
   .setup-device + .setup-device { border-top: 1px solid var(--border); padding-top: 20px; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .setup-card, .music-card, .tier-board, .tier-entry, .link-icon { background: var(--surface); border-color: var(--border); box-shadow: var(--card-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-surface, .setup-card, .music-card, .tier-board, .tier-entry, .link-icon { background: var(--surface); border-color: var(--border); box-shadow: var(--card-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .social-link-portfolio .link-icon { background: var(--surface); }
   .social-link:focus-visible .link-icon, .social-link:hover .link-icon { background-color: var(--surface); }
   .photo-zoom-hint { background: #111113; backdrop-filter: none; -webkit-backdrop-filter: none; }
   .photo-viewer::backdrop { background: #111113; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; margin-top: 22px; }
+.intro-actions .intro-about { margin-top: 0; padding-inline: 4px; }
+.catalog-entry { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 15px; border: 1px solid transparent; border-radius: 100px; background-color: var(--link-blue); color: var(--surface); font-size: .9375rem; font-weight: 700; line-height: 1.25; box-shadow: 0 6px 18px var(--accent-tint); transition: background-color var(--hover-duration) ease, box-shadow var(--hover-duration) ease, transform var(--hover-duration) var(--ease); }
+.catalog-entry svg { width: 19px; height: 19px; }
+.catalog-entry > span { margin-left: 3px; }
+@media (hover: hover) {
+  .catalog-entry:hover { background-color: var(--text); box-shadow: var(--card-shadow); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='off']) .catalog-entry:hover { transform: translateY(-2px); }
 }

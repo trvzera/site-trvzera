@@ -24,7 +24,23 @@ Para editar CSS ou JavaScript, instale as ferramentas uma vez com `npm ci` e exe
 - `tools/optimize-images.mjs`: gera imagens responsivas WebP e ícones a partir dos originais.
 - `tools/optimize-fonts.py`: gera as fontes WOFF2 com os caracteres latinos utilizados no site.
 
-As rotas antigas `about.html` e `produtos/` redirecionam para as seções da página inicial. O catálogo, os links de compra e sua lógica foram removidos. As fotos pessoais antigas não são carregadas. As capas de jogos, animes e músicas são reutilizadas nas seções de gostos.
+`about.html` redireciona para a apresentação. [`produtos/`](produtos/index.html) abre o catálogo de impressão 3D. As capas de jogos, animes e músicas são reutilizadas nas seções de gostos.
+
+## Catálogo de impressão 3D
+
+O catálogo usa o mesmo cabeçalho, menu de preferências, barra de progresso, botão de voltar ao topo e efeitos de rolagem da página inicial. Tema e movimento são compartilhados entre as duas páginas.
+
+O catálogo é estático e acessível pelo botão **Catálogo de produtos 3D** na apresentação do site. Para cadastrar uma peça, salve a foto em `assets/images/catalogo/` e acrescente um item em [`catalogo/dados.mjs`](catalogo/dados.mjs). Informe nome, categoria, descrição, arquivo e texto alternativo da foto, tipo, cor e gramas de cada filamento, minutos de impressão e minutos de trabalho manual por unidade. Adicione um `custoExtra` se a peça usar componentes como uma argola ou ímãs. Inclua na gramagem o material gasto com suportes, purga e trocas de cor.
+
+Edite o preço por kg dos filamentos, a potência média da impressora, o custo do kWh, o custo da máquina por hora, a mão de obra e a embalagem no mesmo arquivo. A reserva de produção incide sobre filamento, energia e máquina. O acréscimo padrão é de 80% sobre o custo e pode chegar a 100% por peça. O preço calculado é arredondado para cima ao real inteiro e o frete fica separado. O campo `precoFixo` define o valor promocional exato e `precoReferencia` permite mostrar o preço de referência riscado. O WhatsApp sempre usa o valor final. A função fica em [`catalogo/precos.mjs`](catalogo/precos.mjs).
+
+O campo `tags` aceita termos adicionais para a busca, que também considera nome, descrição, categoria e cor. Com `coresPersonalizaveis: true`, o card informa que outras cores podem ser solicitadas e a mensagem do WhatsApp inclui um campo de preferência.
+
+Rode `npm run catalogo` depois de editar os dados. O comando recalcula os preços, mostra a tabela de custo e venda no terminal e grava os cards, categorias e mensagens no HTML. O build principal também atualiza o catálogo. O navegador recebe os preços prontos, e a hospedagem pode servir a pasta `produtos/` como página estática. Os arquivos `catalogo/` e `tools/` são usados para manutenção local e podem ficar fora da publicação se você quiser manter os custos internos.
+
+Os exemplos têm `exemplo: true`, os valores são fictícios e `preVisualizacao` está ligada. Para abrir os pedidos, substitua os exemplos, preencha `whatsapp` com DDI, DDD e número usando só dígitos, mude `preVisualizacao` para `false` e gere o HTML. Peças de exemplo continuam sem link de compra. As demais abrem o WhatsApp com o nome, o preço unitário e campos para quantidade e CEP. A produção começa após a confirmação do pedido. Prazo, frete e pagamento são combinados na conversa. O botão de orçamento personalizado prepara uma mensagem com os campos de ideia, tamanho, cor, quantidade e CEP.
+
+As imagens de demonstração foram feitas com a ferramenta integrada ImageGen e salvas em [`assets/images/catalogo/`](assets/images/catalogo/). O pedido visual foi fotografia de estúdio realista de PLA fosco com camadas FDM visíveis, luz suave e sem marcas ou texto. Os temas foram suporte azul ardósia com passagem de cabo, vaso lilás com frisos sinuosos, tags lilás e azul com inserto creme, bandeja grafite arredondada e uma composição de vitrine em fundo lavanda com suporte, vaso e bandeja.
 
 As redes ficam em botões de ícone de 56 × 56 px, com nomes curtos abaixo, bordas arredondadas e destaque azul no portfólio. São seis botões lado a lado no desktop e duas fileiras de três no celular. Eles respondem ao hover, foco e toque, e o grupo mantém o blur ligado à rolagem. A seção `#setup` vem logo depois das redes sociais. O PC e o MacBook ficam em `setup-devices`, sempre visíveis; refrigeração, monitores, periféricos, fone, VR e jogos competitivos ficam sempre visíveis em `setup-content`. O monitor principal é de 200 Hz, e o secundário é Fast VA de 165 Hz. O fone é um Mchose V9+ Turbo.
 

@@ -14,7 +14,10 @@ for (const file of ['js/main.js', 'js/components/lottie-controller.js', 'js/comp
 }
 
 const init = await transform(await readFile('js/transition-init.js', 'utf8'), { minify: true, target: 'es2020' });
-const html = await readFile('index.html', 'utf8');
-if (!html.includes('<script id="theme-init">')) throw new Error('Missing inline theme initializer in index.html');
-await writeFile('index.html', html.replace(/<script id="theme-init">[\s\S]*?<\/script>/, `<script id="theme-init">${init.code.trim()}</script>`));
+for (const file of ['index.html', 'produtos/index.html']) {
+  const html = await readFile(file, 'utf8');
+  if (!html.includes('<script id="theme-init">')) throw new Error(`Missing inline theme initializer in ${file}`);
+  await writeFile(file, html.replace(/<script id="theme-init">[\s\S]*?<\/script>/, () => `<script id="theme-init">${init.code.trim()}</script>`));
+}
+await import('./build-catalogo.mjs');
 console.log('Built CSS, JavaScript and inline theme initializer.');

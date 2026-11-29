@@ -3,8 +3,9 @@
   const header = document.querySelector('.site-header');
   const headerInner = document.querySelector('.header-inner');
   const navigation = document.getElementById('site-navigation');
-  const navLinks = [...navigation.querySelectorAll('a')];
-  const sections = navLinks.map(link => document.querySelector(link.hash));
+  const menuLinks = [...navigation.querySelectorAll('a')];
+  const navLinks = menuLinks.filter(link => link.getAttribute('href').startsWith('#') && document.getElementById(link.hash.slice(1)));
+  const sections = navLinks.map(link => document.getElementById(link.hash.slice(1)));
   const menuButton = document.getElementById('menu-toggle');
   const siteMenu = document.querySelector('.site-menu');
   const menuPanel = document.getElementById('menu-panel');
@@ -68,7 +69,7 @@
       else backToTop.removeAttribute('data-visible');
     }
     // A little depth in the photo; reading text keeps its position and clarity.
-    avatar.style.setProperty('--avatar-offset', motionDisabled() ? '0px' : `${Math.min(18, scrollTop * .045)}px`);
+    avatar?.style.setProperty('--avatar-offset', motionDisabled() ? '0px' : `${Math.min(18, scrollTop * .045)}px`);
     let active = 0;
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= window.innerHeight * .35) active = index;
@@ -120,7 +121,7 @@
     setMenu(false, false);
     if (focusWasInPanel || (mobileHeader.matches && focusWasInNav)) menuButton.focus();
   });
-  navLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+  menuLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', event => {
     if (menuOpen && !siteMenu.contains(event.target)) setMenu(false);
   });
@@ -132,7 +133,7 @@
 
   // Without JavaScript both lists remain visible as static cards.
   const tabList = document.querySelector('.tier-tabs');
-  const tierTabs = [...tabList.querySelectorAll('[role="tab"]')];
+  const tierTabs = tabList ? [...tabList.querySelectorAll('[role="tab"]')] : [];
   const tierPanels = tierTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
   const tierContainer = document.querySelector('.tier-panels');
   let selectedTier = 0;
@@ -141,6 +142,7 @@
   let readingAnchor = null;
 
   function measureTierPanels() {
+    if (!tierPanels.length) return;
     maximumTierHeight = Math.max(...tierPanels.map(panel => {
       if (panel.hidden) panel.classList.add('is-measuring');
       const height = panel.getBoundingClientRect().height;
@@ -151,6 +153,7 @@
 
   function getReadingProgress(scrollTop, scrollRange) {
     if (scrollRange <= 0) return 0;
+    if (!tierContainer) return Math.min(1, scrollTop / scrollRange);
     const rect = tierContainer.getBoundingClientRect();
     const extraHeight = Math.max(0, maximumTierHeight - rect.height);
     const start = Math.max(0, Math.min(rect.top + scrollTop, scrollRange - rect.height));
@@ -172,7 +175,7 @@
   function finishTierTransition() {
     tierAnimations.forEach(animation => animation.cancel());
     tierAnimations = [];
-    tierContainer.classList.remove('is-transitioning');
+    tierContainer?.classList.remove('is-transitioning');
   }
 
   function selectTier(index, focus = false, animate = true) {
@@ -214,26 +217,28 @@
     if (focus) tierTabs[index].focus();
     scheduleUpdate();
   }
-  tierPanels.forEach((panel, index) => {
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tierTabs[index].id);
-  });
-  tabList.hidden = false;
-  document.querySelector('.tier-board').classList.add('tabs-ready');
-  selectTier(0, false, false);
-  tierTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTier(index));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tierTabs.length;
-      if (event.key === 'ArrowLeft') next = (index - 1 + tierTabs.length) % tierTabs.length;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = tierTabs.length - 1;
-      if (next === undefined) return;
-      event.preventDefault();
-      selectTier(next, true);
+  if (tabList && tierContainer && tierTabs.length) {
+    tierPanels.forEach((panel, index) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tierTabs[index].id);
     });
-  });
+    tabList.hidden = false;
+    document.querySelector('.tier-board').classList.add('tabs-ready');
+    selectTier(0, false, false);
+    tierTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTier(index));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight') next = (index + 1) % tierTabs.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tierTabs.length) % tierTabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tierTabs.length - 1;
+        if (next === undefined) return;
+        event.preventDefault();
+        selectTier(next, true);
+      });
+    });
+  }
 
   // Scroll position drives the effect in both directions; it never finishes offscreen.
   // The middle of the viewport stays sharp, and only its edges carry blur and depth.
@@ -352,6 +357,8 @@
   });
   // Layout can change when covers or local fonts finish loading.
   document.querySelectorAll('img').forEach(img => img.addEventListener('load', scheduleUpdate, { once: true }));
+  const changingLayout = document.querySelector('[data-scroll-layout]');
+  if (changingLayout && typeof ResizeObserver === 'function') new ResizeObserver(scheduleUpdate).observe(changingLayout);
   document.fonts?.ready.then(() => {
     measureTierPanels();
     scheduleUpdate();
@@ -370,7 +377,9 @@
     }).catch(() => {});
   }
   animationIntentEvents.forEach(event => window.addEventListener(event, initializeInteractiveAnimations, { once: true, passive: true }));
-  import('./components/photo-viewer.js').then(({ createPhotoViewer }) => {
-    createPhotoViewer({ isMotionDisabled: motionDisabled, onLayoutChange: scheduleUpdate });
-  }).catch(() => {});
+  if (document.getElementById('setup-photo-viewer')) {
+    import('./components/photo-viewer.js').then(({ createPhotoViewer }) => {
+      createPhotoViewer({ isMotionDisabled: motionDisabled, onLayoutChange: scheduleUpdate });
+    }).catch(() => {});
+  }
 })();
