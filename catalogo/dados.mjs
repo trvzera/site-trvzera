@@ -2,13 +2,13 @@
 export const catalogo = {
   preVisualizacao: true,
   whatsapp: '', // DDI + DDD + número, só dígitos.
-  acrescimoPercentual: 80, // Padrão sobre o custo. Peças podem usar até 100% antes de promoções.
+  acrescimoPercentual: 90, // Aplicado ao custo total de cada peça.
   custos: {
     filamentosPorKg: { PLA: 100, 'PLA fosco': 120 },
     potenciaMediaWatts: 120,
     energiaPorKwh: 1.10,
     maquinaPorHora: 2.50,
-    maoDeObraPorHora: 30,
+    maoDeObraPorUnidade: 5, // Montagem, acabamento, remoção de suportes e preparo da embalagem.
     embalagem: 3.50,
     reservaProducaoPercentual: 10,
   },
@@ -21,7 +21,6 @@ export const categorias = [
 ];
 
 // A gramagem deve vir do fatiador e incluir suportes, purga e trocas de cor.
-// minutosTrabalho cobre o tempo manual por unidade, separado das horas de máquina.
 export const produtos = [
   {
     id: 'peixe-pescador-outer-wilds', nome: 'Tamboril de Outer Wilds', categoria: 'decoracao',
@@ -38,7 +37,6 @@ export const produtos = [
       { tipo: 'PLA', cor: 'Preto', gramas: 45 },
     ],
     minutosImpressao: 1656,
-    minutosTrabalho: 20, // Estimativa de montagem para a prévia.
     precoFixo: 299.99,
     precoReferencia: 360,
   },
@@ -51,7 +49,6 @@ export const produtos = [
     alt: 'Crânio branco com aberturas nos olhos e no nariz e símbolo circular na testa',
     filamentos: [{ tipo: 'PLA', cor: 'Branco', gramas: 134 }],
     minutosImpressao: 492,
-    minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'low-poly-cubone-skull', nome: 'Low Poly Cubone Skull', categoria: 'decoracao',
@@ -65,7 +62,6 @@ export const produtos = [
     tags: ['Pokémon', 'Cubone', 'Crânio', 'Low poly', 'Jogos'],
     filamentos: [{ tipo: 'PLA', cor: 'Branco', gramas: 488 }],
     minutosImpressao: 792,
-    minutosTrabalho: 10, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'the-ancestral-pact-ymir', nome: 'The Ancestral Pact — Ymir and the Earth Demon', categoria: 'decoracao',
@@ -77,7 +73,6 @@ export const produtos = [
     coresPersonalizaveis: true,
     filamentos: [{ tipo: 'PLA', cor: 'Cinza', gramas: 225 }],
     minutosImpressao: 696,
-    minutosTrabalho: 10, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'emblema-formula-1', nome: 'Emblema de Fórmula 1', categoria: 'decoracao',
@@ -90,7 +85,6 @@ export const produtos = [
       { tipo: 'PLA', cor: 'Preto', gramas: 33 },
     ],
     minutosImpressao: 180,
-    minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'suporte-de-fone', nome: 'Suporte de fone de ouvido', categoria: 'mesa',
@@ -101,7 +95,6 @@ export const produtos = [
     coresPersonalizaveis: true,
     filamentos: [{ tipo: 'PLA', cor: 'Preto', gramas: 115 }],
     minutosImpressao: 168,
-    minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'dragaozinho-para-setup', nome: 'Dragãozinho para setup', categoria: 'mesa',
@@ -111,7 +104,6 @@ export const produtos = [
     tags: ['Dragão', 'Miniatura', 'Fantasia', 'Decoração'],
     filamentos: [{ tipo: 'PLA', cor: 'Preto', gramas: 22 }],
     minutosImpressao: 204,
-    minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'meccha-chameleon', nome: 'Meccha Chameleon — Kit de miniaturas', categoria: 'decoracao',
@@ -122,21 +114,20 @@ export const produtos = [
     tags: ['Meccha Chameleon', 'Mecha Chameleon', 'Jogos', 'Miniaturas', 'Kit'],
     filamentos: [{ tipo: 'PLA', cor: 'Branco', gramas: 50 }],
     minutosImpressao: 354,
-    minutosTrabalho: 5, // Estimativa de trabalho manual para a prévia.
   },
   {
     id: 'suporte-arco', nome: 'Suporte Arco', categoria: 'mesa', exemplo: true,
     descricao: 'Suporte de mesa para celular, com abertura para o cabo de carregamento.',
     foto: 'suporte-arco.webp', alt: 'Suporte azul para celular, com abertura para o cabo',
     filamentos: [{ tipo: 'PLA fosco', cor: 'Azul ardósia', gramas: 78 }],
-    minutosImpressao: 150, minutosTrabalho: 6,
+    minutosImpressao: 150,
   },
   {
     id: 'vaso-onda', nome: 'Vaso Onda', categoria: 'decoracao', exemplo: true,
     descricao: 'Vaso texturizado para flores secas ou para decorar por si só.',
     foto: 'vaso-onda.webp', alt: 'Vaso lilás com textura ondulada e abertura no topo',
     filamentos: [{ tipo: 'PLA fosco', cor: 'Lilás', gramas: 115 }],
-    minutosImpressao: 260, minutosTrabalho: 8,
+    minutosImpressao: 260,
   },
   {
     id: 'chaveiro-nome', nome: 'Chaveiro com nome', categoria: 'personalizados', exemplo: true,
@@ -148,13 +139,13 @@ export const produtos = [
       { tipo: 'PLA', cor: 'Azul marinho', gramas: 6 },
       { tipo: 'PLA', cor: 'Creme', gramas: 3 },
     ],
-    minutosImpressao: 45, minutosTrabalho: 5, custoExtra: 1.20,
+    minutosImpressao: 45, custoExtra: 1.20,
   },
   {
     id: 'bandeja-pausa', nome: 'Bandeja Pausa', categoria: 'mesa', exemplo: true,
     descricao: 'Bandeja rasa para guardar chaves, fones e outros objetos pequenos.',
     foto: 'bandeja-pausa.webp', alt: 'Bandeja rasa cinza grafite, com bordas arredondadas',
     filamentos: [{ tipo: 'PLA fosco', cor: 'Cinza grafite', gramas: 95 }],
-    minutosImpressao: 200, minutosTrabalho: 6,
+    minutosImpressao: 200,
   },
 ];

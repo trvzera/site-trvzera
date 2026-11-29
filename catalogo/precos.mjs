@@ -4,17 +4,10 @@ function valorNaoNegativo(valor, campo) {
 }
 
 function precoComercial(custo, acrescimo) {
-  const minimo = Math.ceil(custo * (100 + acrescimo) - 1e-6);
-  const maximo = Math.floor(custo * 200 + 1e-6);
-  const faixa = minimo < 10000 ? 500 : 1000;
-
-  // Trabalha em centavos: o próximo degrau de R$ 5 ou R$ 10, menos R$ 0,10.
-  const precoNaFaixa = Math.ceil((minimo + 10) / faixa) * faixa - 10;
-  if (precoNaFaixa <= maximo) return precoNaFaixa / 100;
-
-  // Peças baratas podem precisar de um degrau menor para respeitar o teto.
-  const proximoFinal90 = Math.ceil((minimo + 10) / 100) * 100 - 10;
-  return (proximoFinal90 <= maximo ? proximoFinal90 : minimo) / 100;
+  const precoBaseCentavos = Math.ceil(custo * (100 + acrescimo) - 1e-6);
+  // Arredonda só até o próximo final ,90, sem saltos de R$ 5 ou R$ 10.
+  const final90Centavos = Math.ceil((precoBaseCentavos + 10) / 100) * 100 - 10;
+  return final90Centavos / 100;
 }
 
 export function calcularPreco(produto, { custos, acrescimoPercentual }) {
@@ -30,12 +23,11 @@ export function calcularPreco(produto, { custos, acrescimoPercentual }) {
   const maquina = horas * valorNaoNegativo(custos.maquinaPorHora, 'máquina por hora');
   const reserva = (filamento + energia + maquina)
     * valorNaoNegativo(custos.reservaProducaoPercentual, 'reserva de produção') / 100;
-  const maoDeObra = valorNaoNegativo(produto.minutosTrabalho, 'tempo de trabalho manual') / 60
-    * valorNaoNegativo(custos.maoDeObraPorHora, 'mão de obra por hora');
+  const maoDeObra = valorNaoNegativo(custos.maoDeObraPorUnidade, 'mão de obra por unidade');
   const embalagem = valorNaoNegativo(produto.embalagem ?? custos.embalagem, 'embalagem');
   const extras = valorNaoNegativo(produto.custoExtra ?? 0, 'custo extra');
   const custo = filamento + energia + maquina + reserva + maoDeObra + embalagem + extras;
-  const acrescimo = valorNaoNegativo(produto.acrescimoPercentual ?? acrescimoPercentual, 'acréscimo');
+  const acrescimo = valorNaoNegativo(acrescimoPercentual, 'acréscimo');
   const preco = valorNaoNegativo(produto.precoFixo ?? precoComercial(custo, acrescimo), 'preço de venda');
   return { filamento, energia, maquina, reserva, maoDeObra, embalagem, extras, custo, preco, minutosImpressaoConsiderados };
 }
