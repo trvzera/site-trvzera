@@ -67,7 +67,8 @@ function card(produto, index) {
   const valor = moeda.format(valores.preco);
   const temReferencia = Number.isFinite(precoReferencia) && precoReferencia > valores.preco;
   const referencia = temReferencia ? `<span class="product-price-reference">De <s>${html(moeda.format(precoReferencia))}</s></span>` : '';
-  const cores = [...new Set(coresDaFoto ?? filamentos.map(({ cor }) => cor))].join(' · ');
+  const coresDaPeca = filamentos.map(({ cor }) => cor);
+  const cores = [...new Set(coresPersonalizaveis ? coresDaFoto ?? coresDaPeca : coresDaPeca)].join(' · ');
   const precoPrefixo = variantes.length ? 'A partir de ' : temReferencia ? 'Por ' : '';
   const acao = variantes.length ? pedidosPorVariante(nome, variantes, { exemplo, coresPersonalizaveis })
     : pedido(mensagemPedido(nome, valor, coresPersonalizaveis), { exemplo });
@@ -83,6 +84,7 @@ function card(produto, index) {
   const dimensoes = medidas ? `
               <p class="product-dimensions"><strong>Medidas</strong>${html(medidas.comprimento)} cm de comprimento × ${html(medidas.altura)} cm de altura</p>` : '';
   const notaDeCor = coresPersonalizaveis ? '<small>Você pode pedir outras cores, conforme disponibilidade. Valor e prazo podem variar.</small>' : '';
+  const notaDaFoto = coresDaFoto && !coresPersonalizaveis ? `<small>Cor na foto: ${html(coresDaFoto.join(' · '))}.</small>` : '';
   return `<div class="product-item" data-category="${html(categoria)}" data-search="${html(termos.join(' '))}" data-reveal>
           <article class="product-card glass-surface" aria-labelledby="${titulo}">
             <div class="product-media">
@@ -92,7 +94,7 @@ function card(produto, index) {
               <div class="product-meta"><span>${html(titulos.get(categoria))}</span>${exemplo ? '<span>Exemplo</span>' : ''}${temReferencia ? '<span class="product-offer">Promoção</span>' : ''}</div>
               <h3 id="${titulo}">${html(nome)}</h3>
               <p class="product-description">${html(descricao)}</p>${dimensoes}
-              <p class="product-colors"><span>${coresPersonalizaveis ? 'Cores da foto' : 'Cores da peça'}</span>${html(cores)}${notaDeCor}</p>
+              <p class="product-colors"><span>${coresPersonalizaveis ? 'Cores da foto' : 'Cores da peça'}</span>${html(cores)}${notaDeCor}${notaDaFoto}</p>
               <div class="product-price">${referencia}<strong>${precoPrefixo}${html(valor)}</strong><span>por unidade · frete à parte</span></div>
               ${acao}
             </div>
