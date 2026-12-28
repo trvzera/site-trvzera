@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/sf-pro-display-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sf-pro-display-bold.woff2" as="font" type="font/woff2" crossorigin>
   <script id="theme-init">(()=>{let e,t;try{e=localStorage.getItem("theme"),t=localStorage.getItem("motion")}catch{}const o=e?e==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=o?"dark":"light",t==="off"&&(document.documentElement.dataset.motion="off")})();</script>
-  <link rel="stylesheet" href="css/site.min.css?v=b13f6294101c">
+  <link rel="stylesheet" href="css/site.min.css?v=bba559b182c6">
   <script src="js/main.min.js?v=77b1478c2516" defer></script>
 </head>
 <body>
@@ -89,62 +89,74 @@
     <section class="setup-section content-width" id="setup" aria-labelledby="setup-title">
       <div class="section-heading" data-reveal><p class="eyebrow">MEU CANTINHO</p><h2 id="setup-title">Para criar. E para jogar.</h2><p>As ferramentas que acompanham minhas ideias e minhas partidas.</p></div>
       <div class="setup-card" data-reveal>
-        <div class="setup-overview">
-          <div class="setup-photo">
-            <a class="setup-photo-link" href="assets/images/setup-atual-full.webp" data-setup-photo="Setup atual" aria-label="Ver foto completa do setup atual">
-              <img class="photo-setup" src="assets/images/setup-atual-384.webp" srcset="assets/images/setup-atual-384.webp 384w, assets/images/setup-atual-768.webp 768w" sizes="(max-width: 560px) calc(100vw - 82px), (max-width: 680px) calc(100vw - 106px), (max-width: 847px) 340px, 374px" alt="Setup sob luz roxa, com PC, PlayStation 5, dois monitores e o tamboril de Outer Wilds" width="384" height="512" loading="lazy" decoding="async">
-              <span class="photo-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Ver foto completa</span>
-            </a>
-            <p>Meu espaço para trabalhar, criar e entrar em outros mundos.</p>
+        <section class="setup-group" aria-labelledby="setup-pc-title">
+          <div class="setup-group-heading">
+            <span class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></span>
+            <h3 id="setup-pc-title">Setup e PC</h3>
           </div>
-          <div class="setup-devices">
-            <article class="setup-device">
-              <span class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></span>
-              <div><p class="device-label">DESKTOP</p><h3>Meu PC.</h3><p class="device-description">Ryzen 5 5600 · RTX 4060</p><span class="device-spec">16 GB RAM</span></div>
-            </article>
-            <article class="setup-device">
-              <span class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4h20l-3-4m-9 2h4"/></svg></span>
-              <div><p class="device-label">EM QUALQUER LUGAR</p><h3>MacBook Air.</h3><p class="device-description">Apple M5 · SSD de 512 GB</p></div>
-            </article>
+          <div class="setup-overview">
+            <div class="setup-photo">
+              <a class="setup-photo-link" href="assets/images/setup-atual-full.webp" data-setup-photo="Setup atual" aria-label="Ver foto completa do setup atual">
+                <img class="photo-setup" src="assets/images/setup-atual-384.webp" srcset="assets/images/setup-atual-384.webp 384w, assets/images/setup-atual-768.webp 768w" sizes="(max-width: 560px) calc(100vw - 82px), (max-width: 680px) calc(100vw - 106px), (max-width: 847px) calc(50vw - 66px), 358px" alt="Setup sob luz roxa, com PC, PlayStation 5, dois monitores e o tamboril de Outer Wilds" width="384" height="512" loading="lazy" decoding="async">
+                <span class="photo-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>Ver foto completa</span>
+              </a>
+              <p>Meu espaço para trabalhar, criar e entrar em outros mundos.</p>
+            </div>
+            <dl class="setup-specs">
+              <div><dt>PC</dt><dd>Ryzen 5 5600 · RTX 4060 · 16 GB RAM</dd></div>
+              <div><dt>Mesa</dt><dd>Comfy Ergolift</dd></div>
+              <div><dt>Refrigeração</dt><dd>Water cooler Jungle Leopard Pro Flow 360 · 360 mm</dd></div>
+              <div><dt>Monitor principal</dt><dd>IPS · 200 Hz</dd></div>
+              <div><dt>Monitor secundário</dt><dd>Fast VA · 180 Hz</dd></div>
+              <div><dt>Teclado</dt><dd>Ace 68</dd></div>
+              <div><dt>Mouse</dt><dd>VT3 Pro Max</dd></div>
+              <div><dt>Mousepad de vidro</dt><dd>Glasspad Dubrenx</dd></div>
+              <div><dt>Microfone</dt><dd>Fifine AM8</dd></div>
+              <div><dt>Headset do PC</dt><dd>Mchose V9+ Turbo</dd></div>
+              <div><dt>Controle do PC</dt><dd>GameSir T4 Nova Lite</dd></div>
+            </dl>
           </div>
-        </div>
-        <div class="setup-content">
-          <dl>
-            <div><dt>Mesa</dt><dd>Comfy Ergolift</dd></div>
-            <div><dt>Refrigeração</dt><dd>Water cooler Jungle Leopard Pro Flow 360 · 360 mm</dd></div>
-            <div><dt>Monitor principal</dt><dd>IPS · 200 Hz</dd></div>
-            <div><dt>Monitor secundário</dt><dd>Fast VA · 180 Hz</dd></div>
-            <div><dt>Console</dt><dd>PlayStation 5</dd></div>
+        </section>
+        <section class="setup-group" aria-labelledby="setup-apple-title">
+          <div class="setup-group-heading">
+            <span class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="11" rx="1.5"/><path d="m5 15-3 4h20l-3-4m-9 2h4"/></svg></span>
+            <h3 id="setup-apple-title">Apple</h3>
+          </div>
+          <dl class="setup-specs">
+            <div><dt>MacBook Air</dt><dd>Apple M5 · SSD de 512 GB</dd></div>
             <div><dt>Celular</dt><dd>iPhone 17</dd></div>
-            <div><dt>Teclado</dt><dd>Ace 68</dd></div>
-            <div><dt>Mouse</dt><dd>VT3 Pro Max</dd></div>
-            <div><dt>Mousepad de vidro</dt><dd>Glasspad Dubrenx</dd></div>
-            <div><dt>Microfone</dt><dd>Fifine AM8</dd></div>
-            <div><dt>Headset do PC</dt><dd>Mchose V9+ Turbo</dd></div>
             <div><dt>Fones para Mac e iPhone</dt><dd>AirPods Pro 3</dd></div>
-            <div><dt>Controle do PC</dt><dd>GameSir T4 Nova Lite</dd></div>
+          </dl>
+        </section>
+        <section class="setup-group" aria-labelledby="setup-games-title">
+          <div class="setup-group-heading">
+            <span class="device-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4 4 0 0 1 3.9 3.1l1 4.4a2.5 2.5 0 0 1-4.1 2.4l-2.1-1.9H8.8l-2.1 1.9a2.5 2.5 0 0 1-4.1-2.4l1-4.4A4 4 0 0 1 7.5 7Z"/><path d="M8 9.5v4m-2-2h4m5.5-.8h.01m2 2h.01"/></svg></span>
+            <h3 id="setup-games-title">Games</h3>
+          </div>
+          <dl class="setup-specs">
+            <div><dt>Console</dt><dd>PlayStation 5</dd></div>
             <div><dt>Realidade virtual</dt><dd>Meta Quest 3s</dd></div>
           </dl>
-          <section class="setup-pegboard" aria-labelledby="pegboard-title">
-            <a class="setup-photo-link" href="assets/images/setup-pegboard-full.webp" data-setup-photo="Detalhe do pegboard" aria-label="Ver foto completa do pegboard">
-              <img class="photo-setup photo-pegboard" src="assets/images/setup-pegboard-384.webp" srcset="assets/images/setup-pegboard-384.webp 384w, assets/images/setup-pegboard-768.webp 768w" sizes="(max-width: 560px) calc(100vw - 90px), 280px" alt="Pegboard com figuras do Eren, Levi, Chainsaw Man, Zorua e Absol, além dos controles e do Meta Quest" width="384" height="512" loading="lazy" decoding="async">
-              <span class="photo-zoom-hint" aria-hidden="true">Ver detalhe</span>
-            </a>
-            <div>
-              <h3 id="pegboard-title">Pegboard e decoração</h3>
-              <ul class="competitive-games">
-                <li>Anglerfish de Outer Wilds · impressão 3D</li>
-                <li>Katana do Giyuu Tomioka em tamanho real</li>
-                <li>Funko Pop do Eren Yeager</li>
-                <li>Zorua e Absol de Pokémon</li>
-                <li>Figura de Chainsaw Man</li>
-                <li>Figura do Levi · impressão 3D</li>
-                <li>Controle de Xbox decorativo</li>
-              </ul>
-            </div>
-          </section>
           <p class="competitive-label">Quando a partida é competitiva</p><ul class="competitive-games"><li>Overwatch</li><li>Rematch</li><li>Dead by Daylight</li></ul>
-        </div>
+        </section>
+        <section class="setup-pegboard" aria-labelledby="pegboard-title">
+          <a class="setup-photo-link" href="assets/images/setup-pegboard-full.webp" data-setup-photo="Detalhe do pegboard" aria-label="Ver foto completa do pegboard">
+            <img class="photo-setup photo-pegboard" src="assets/images/setup-pegboard-384.webp" srcset="assets/images/setup-pegboard-384.webp 384w, assets/images/setup-pegboard-768.webp 768w" sizes="(max-width: 560px) calc(100vw - 82px), 280px" alt="Pegboard com figuras do Eren, Levi, Chainsaw Man, Zorua e Absol, além dos controles e do Meta Quest" width="384" height="512" loading="lazy" decoding="async">
+            <span class="photo-zoom-hint" aria-hidden="true">Ver detalhe</span>
+          </a>
+          <div>
+            <h3 id="pegboard-title">Pegboard e decoração</h3>
+            <ul class="competitive-games">
+              <li>Anglerfish de Outer Wilds · impressão 3D</li>
+              <li>Katana do Giyuu Tomioka em tamanho real</li>
+              <li>Funko Pop do Eren Yeager</li>
+              <li>Zorua e Absol de Pokémon</li>
+              <li>Figura de Chainsaw Man</li>
+              <li>Figura do Levi · impressão 3D</li>
+              <li>Controle de Xbox decorativo</li>
+            </ul>
+          </div>
+        </section>
       </div>
     </section>
     <section class="about-section content-width" id="sobre" aria-labelledby="about-title">
