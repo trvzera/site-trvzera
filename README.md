@@ -24,27 +24,27 @@ Para editar CSS ou JavaScript, instale as ferramentas uma vez com `npm ci` e exe
 - `tools/optimize-images.mjs`: gera imagens responsivas WebP e ícones a partir dos originais.
 - `tools/optimize-fonts.py`: gera as fontes WOFF2 com os caracteres latinos utilizados no site.
 
-`about.html` redireciona para a apresentação. [`produtos/`](produtos/index.html) abre o catálogo de impressão 3D. As capas de jogos, animes e músicas são reutilizadas nas seções de gostos.
+`about.html` redireciona para a apresentação. A rota `/produtos/` redireciona para a home enquanto o catálogo está pausado. A cópia local em `.catalogo-privado/` fica ignorada pelo Git e fora do build de publicação. Versões previamente enviadas continuam no histórico do Git, e o deploy preserva os arquivos antigos que já existam na hospedagem.
 
-## Catálogo de impressão 3D
+O setup aparece logo depois das redes sociais. A seção reúne PC, MacBook, PS5, iPhone, monitores, periféricos e as peças do pegboard.
 
-O catálogo usa o mesmo cabeçalho, menu de preferências, barra de progresso, botão de voltar ao topo e efeitos de rolagem da página inicial. Tema e movimento são compartilhados entre as duas páginas.
+## Publicação na HostGator
 
-O catálogo é estático e acessível pelo botão **Catálogo de produtos 3D** na apresentação do site. Para cadastrar uma peça, salve a foto em `assets/images/catalogo/` e acrescente um item em [`catalogo/dados.mjs`](catalogo/dados.mjs). Informe nome, categoria, descrição, arquivo e texto alternativo da foto, tipo, cor e gramas de cada filamento e minutos de impressão. Adicione um `custoExtra` se a peça usar componentes como uma argola ou ímãs. Inclua na gramagem o material gasto com suportes, purga e trocas de cor.
+`npm ci` e `npm run build` geram `public/`, com a home, os redirecionamentos e seus recursos. A pasta é recriada a cada build. Fontes e fotos originais, dados internos, relatórios, scripts de manutenção e dependências ficam fora da publicação.
 
-Edite o preço por kg dos filamentos, a potência média da impressora, o custo do kWh, o custo da máquina por hora, a mão de obra e a embalagem no mesmo arquivo. A reserva de produção incide sobre filamento, energia e máquina. A mão de obra custa R$ 5 por unidade para montagem, acabamento, remoção de suportes e preparo da embalagem. O material da embalagem é contabilizado separadamente. A base do preço usa 90% de acréscimo sobre o custo, equivalente a 47,4% sobre a venda antes do arredondamento. O preço sobe até o próximo final `,90`, e o frete fica separado. O campo `precoFixo` define o valor promocional exato e `precoReferencia` permite mostrar o preço de referência riscado quando há uma oferta cadastrada. O WhatsApp usa o valor final. A função fica em [`catalogo/precos.mjs`](catalogo/precos.mjs).
+No cPanel, confira a raiz de `trvzera.com.br` em **Domínios**. Em **Contas FTP**, crie uma conta separada, como `deploy`, para o domínio `trvzera.com.br`. Ajuste **Diretório** para a raiz indicada em Domínios, como `public_html` se esse for o caminho exibido. Evite a subpasta sugerida automaticamente para o novo usuário. O guia da HostGator mostra como limitar o acesso ao diretório desejado. [Criar conta FTP no cPanel](https://suporte.hostgator.com.br/hc/pt-br/articles/30808120096403-Como-criar-uma-conta-FTP-no-cPanel)
 
-O campo `tags` aceita termos adicionais para a busca, que também considera nome, descrição, categoria e cor. Com `coresPersonalizaveis: true`, o card informa que outras cores podem ser solicitadas e a mensagem do WhatsApp inclui um campo de preferência.
+No repositório do GitHub, entre em **Settings → Secrets and variables → Actions → Secrets** e adicione os seguintes Secrets.
 
-Em peças com aberturas diferentes, use `variantes` com um nome, filamentos e tempo de impressão por abertura. O catálogo exibe o menor preço no card e inclui a abertura escolhida na mensagem de pedido.
+| Secret | Valor |
+| --- | --- |
+| `HOSTGATOR_HOST` | Nome do servidor FTP indicado no cPanel, sem protocolo, porta ou caminho. Use o nome coberto pelo certificado TLS. |
+| `HOSTGATOR_USER` | Login completo da conta FTP separada, como `deploy@trvzera.com.br`. |
+| `HOSTGATOR_PASSWORD` | Senha da conta FTP separada. |
 
-Rode `npm run catalogo` depois de editar os dados. O comando recalcula os preços, mostra a tabela de custo e venda no terminal e grava os cards, categorias e mensagens no HTML. O build principal também atualiza o catálogo. O navegador recebe os preços prontos, e a hospedagem pode servir a pasta `produtos/` como página estática. Os arquivos `catalogo/` e `tools/` são usados para manutenção local e podem ficar fora da publicação se você quiser manter os custos internos.
+Em **Variables**, deixe `HOSTGATOR_AUTO_DEPLOY` ausente ou com valor `false` na configuração inicial. Com o workflow na `main`, abra **Actions → Publicar trvzera.com.br na HostGator → Run workflow**, selecione `main` e deixe **publicar** desmarcado. A simulação usa as credenciais para listar o que seria enviado por FTPS explícito na porta 21. Confira o log e, para publicar, execute novamente com **publicar** marcado. Defina a variável como `true` para publicar em cada push na `main`. [Execução manual no GitHub Actions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 
-Os exemplos têm `exemplo: true`, os valores são fictícios e `preVisualizacao` está ligada. Para abrir os pedidos, substitua os exemplos, preencha `whatsapp` com DDI, DDD e número usando só dígitos, mude `preVisualizacao` para `false` e gere o HTML. Peças de exemplo continuam sem link de compra. As demais abrem o WhatsApp com o nome, o preço unitário e campos para quantidade e CEP. A produção começa após a confirmação do pedido. Prazo, frete e pagamento são combinados na conversa. O botão de orçamento personalizado prepara uma mensagem com os campos de ideia, tamanho, cor, quantidade e CEP.
-
-As imagens de demonstração foram feitas com a ferramenta integrada ImageGen e salvas em [`assets/images/catalogo/`](assets/images/catalogo/). O pedido visual foi fotografia de estúdio realista de PLA fosco com camadas FDM visíveis, luz suave e sem marcas ou texto. Os temas foram suporte azul ardósia com passagem de cabo, vaso lilás com frisos sinuosos, tags lilás e azul com inserto creme, bandeja grafite arredondada e uma composição de vitrine em fundo lavanda com suporte, vaso e bandeja.
-
-As redes ficam em botões de ícone de 56 × 56 px, com nomes curtos abaixo, bordas arredondadas e destaque azul no portfólio. São seis botões lado a lado no desktop e duas fileiras de três no celular. Eles respondem ao hover, foco e toque, e o grupo mantém o blur ligado à rolagem. A seção `#setup` vem logo depois das redes sociais. O PC e o MacBook ficam em `setup-devices`, sempre visíveis; refrigeração, monitores, periféricos, fone, VR e jogos competitivos ficam sempre visíveis em `setup-content`. O monitor principal é de 200 Hz, e o secundário é Fast VA de 165 Hz. O fone é um Mchose V9+ Turbo.
+O workflow atualiza os arquivos de mesmo nome na raiz da conta FTP e mantém os demais arquivos do servidor. A conexão exige TLS e valida o certificado e o nome do servidor. [Guia de FTPS explícito da HostGator](https://www.hostgator.com/help/article/secure-ftp-sftp-and-ftps)
 
 ## Tier lists
 
@@ -61,12 +61,14 @@ As duas playlists estão em `music-section`, com links diretos para o Apple Musi
 
 - `img/giovanni1.jpeg`: perfil, com um recorte ampliado dentro do avatar quadrado.
 - `img/giovanni2.jpeg`: foto pessoal na seção sobre mim, em 4:5.
-- `img/setup.jpeg`: original da foto do setup. A miniatura gerada reproduz o recorte 16:9 em `50% 76%` para destacar a mesa e os monitores da foto vertical.
+- `img/setup-atual.jpg`: foto principal do setup, com a mesa, os monitores e o PS5.
+- `img/setup-pegboard.jpg`: detalhe das figuras e dos controles, ao lado da lista de decoração.
+- `img/setup.jpeg`: foto anterior, disponível em uma miniatura abaixo da foto atual.
 - `img/Frieren-2.jpg`: detalhe visual ao lado da introdução das tier lists, com tamanho menor no celular.
 
-Os arquivos de `img/`, `jogos_img/`, `animes_img/` e `musicas_img/` são os originais. O site carrega as versões menores de `assets/images/`, com `srcset` para escolher a resolução adequada à tela. Após substituir uma foto ou capa, execute `npm run images`. Para uma nova foto de setup com outras dimensões, ajuste o recorte em `tools/optimize-images.mjs`.
+Os arquivos de `img/`, `jogos_img/`, `animes_img/` e `musicas_img/` são os originais. O site carrega as versões menores de `assets/images/`, com `srcset` para escolher a resolução adequada à tela. Após substituir uma foto ou capa, execute `npm run images` e `npm run build`.
 
-Ao clicar no setup, um `<dialog>` nativo baixa e exibe a imagem inteira, sem recorte, ajustada à tela. A versão completa não é requisitada durante a abertura da página. O foco fica dentro do modal e volta para a foto ao fechar; a rolagem do fundo fica bloqueada. Feche pelo botão, por Escape ou clicando no fundo. As transições de 220 ms respeitam a preferência de movimento. Sem JavaScript ou suporte ao diálogo, o link abre diretamente a imagem.
+Cada foto do setup abre no mesmo `<dialog>` nativo, com a imagem inteira ajustada à tela. A versão completa carrega ao abrir o diálogo. A rolagem do fundo fica bloqueada e o foco volta para o link da foto após fechar pelo botão, por Escape ou pelo clique no fundo. As transições de 220 ms respeitam a preferência de movimento. Sem JavaScript ou suporte ao diálogo, o link abre diretamente a imagem.
 
 ## Diretrizes de design
 

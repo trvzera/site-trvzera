@@ -20,6 +20,16 @@ for (const width of [320, 384, 640, 768]) {
 }
 await webp(sharp('img/setup.jpeg').rotate(), 'setup-full', 88);
 
+for (const [source, name] of [
+  ['img/setup-atual.jpg', 'setup-atual'],
+  ['img/setup-pegboard.jpg', 'setup-pegboard'],
+]) {
+  for (const width of [384, 768]) {
+    await webp(sharp(source).rotate().resize({ width, withoutEnlargement: true }), `${name}-${width}`);
+  }
+  await webp(sharp(source).rotate().resize({ width: 1280, withoutEnlargement: true }), `${name}-full`, 86);
+}
+
 for (const [directory, prefix, widths] of [
   ['jogos_img', 'game', [56, 112, 168]],
   ['animes_img', 'anime', [56, 112, 168]],

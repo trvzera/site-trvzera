@@ -1,18 +1,16 @@
 export function createPhotoViewer({ isMotionDisabled, onLayoutChange = () => {} }) {
-  const trigger = document.querySelector('[data-setup-photo]');
+  const triggers = document.querySelectorAll('[data-setup-photo]');
   const dialog = document.getElementById('setup-photo-viewer');
-  if (!trigger || !dialog || typeof dialog.showModal !== 'function') return null;
+  if (!triggers.length || !dialog || typeof dialog.showModal !== 'function') return null;
 
   const closeButton = dialog.querySelector('.photo-viewer-close');
+  const title = dialog.querySelector('#setup-photo-title');
   const image = dialog.querySelector('.photo-viewer-image');
   const html = document.documentElement;
+  let activeTrigger;
   let closing = false;
   let closeTimer;
   let backdropPressed = false;
-
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.setAttribute('aria-controls', dialog.id);
-  trigger.setAttribute('aria-expanded', 'false');
 
   function cleanup() {
     clearTimeout(closeTimer);
@@ -20,7 +18,6 @@ export function createPhotoViewer({ isMotionDisabled, onLayoutChange = () => {} 
     backdropPressed = false;
     delete dialog.dataset.visible;
     html.classList.remove('photo-viewer-open');
-    trigger.setAttribute('aria-expanded', 'false');
     onLayoutChange();
   }
 
@@ -28,7 +25,8 @@ export function createPhotoViewer({ isMotionDisabled, onLayoutChange = () => {} 
     if (!closing) return;
     dialog.close();
     cleanup();
-    trigger.focus({ preventScroll: true });
+    activeTrigger?.focus({ preventScroll: true });
+    activeTrigger = null;
   }
 
   function close(immediate = false) {
@@ -43,21 +41,26 @@ export function createPhotoViewer({ isMotionDisabled, onLayoutChange = () => {} 
     }
   }
 
-  trigger.addEventListener('click', event => {
-    try {
-      if (image?.dataset.src && !image.getAttribute('src')) image.src = image.dataset.src;
-      if (!dialog.open) dialog.showModal();
-    } catch { return; } // Preserve the direct image link if the modal is unavailable.
-    event.preventDefault();
-    clearTimeout(closeTimer);
-    closing = false;
-    html.classList.add('photo-viewer-open');
-    trigger.setAttribute('aria-expanded', 'true');
-    // Flush the initial opacity so CSS can animate into the open state.
-    dialog.getBoundingClientRect();
-    dialog.dataset.visible = 'true';
-    onLayoutChange();
-  });
+  for (const trigger of triggers) {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      title.textContent = trigger.dataset.setupPhoto;
+      image.alt = trigger.querySelector('img').alt;
+      try {
+        dialog.showModal();
+      } catch { return; } // Preserve the direct image link if the modal is unavailable.
+      event.preventDefault();
+      activeTrigger = trigger;
+      image.src = trigger.href;
+      html.classList.add('photo-viewer-open');
+      // Flush the initial opacity so CSS can animate into the open state.
+      dialog.getBoundingClientRect();
+      dialog.dataset.visible = 'true';
+      onLayoutChange();
+    });
+  }
   closeButton.addEventListener('click', () => close());
   dialog.addEventListener('cancel', event => {
     event.preventDefault();

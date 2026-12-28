@@ -1,0 +1,84 @@
+name: Publicar trvzera.com.br na HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Enviar arquivos. Desmarcado = simulação"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostgator-trvzera
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.HOSTGATOR_AUTO_DEPLOY == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependências e gerar public/
+        run: |
+          npm ci
+          npm run build
+          test -s public/index.html
+          test -s public/produtos/index.html
+
+      - name: Instalar cliente FTPS
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lftp ca-certificates
+
+      - name: Simular ou publicar por FTPS explícito
+        shell: bash
+        env:
+          FTPS_HOST: ${{ secrets.HOSTGATOR_HOST }}
+          FTPS_USER: ${{ secrets.HOSTGATOR_USER }}
+          LFTP_PASSWORD: ${{ secrets.HOSTGATOR_PASSWORD }}
+          PUBLICAR: ${{ github.event_name == 'push' || inputs.publicar }}
+        run: |
+          if [[ ! "$FTPS_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]; then
+            echo "::error::HOSTGATOR_HOST deve conter apenas o nome do servidor, sem protocolo, porta ou caminho."
+            exit 1
+          fi
+          if [[ ! "$FTPS_USER" =~ ^[A-Za-z0-9_.@+-]+$ || -z "$LFTP_PASSWORD" ]]; then
+            echo "::error::Confira HOSTGATOR_USER e HOSTGATOR_PASSWORD nos Secrets do repositório."
+            exit 1
+          fi
+
+          modo="--dry-run"
+          if [[ "$PUBLICAR" == "true" ]]; then
+            modo=""
+          fi
+
+          # ftp:// + TLS obrigatório inicia FTPS explícito via AUTH TLS na porta 21.
+          # --overwrite atualiza arquivos de mesmo nome. Sem --delete, os demais ficam no servidor.
+          lftp -c "
+            set cmd:fail-exit yes
+            set net:timeout 20s
+            set net:max-retries 2
+            set ssl:verify-certificate yes
+            set ssl:check-hostname yes
+            set ssl:ca-file /etc/ssl/certs/ca-certificates.crt
+            set ftp:ssl-allow yes
+            set ftp:ssl-force yes
+            set ftp:ssl-protect-data yes
+            set ftp:ssl-protect-list yes
+            open --env-password -u \"$FTPS_USER\" \"ftp://$FTPS_HOST:21\"
+            mirror --reverse --no-perms --overwrite $modo public/ /
+          "

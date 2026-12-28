@@ -4,8 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",
-    "images": "node tools/optimize-images.mjs",
-    "catalogo": "node tools/build-catalogo.mjs"
+    "images": "node tools/optimize-images.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
