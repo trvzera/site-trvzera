@@ -48,12 +48,13 @@ export function createPhotoViewer({ isMotionDisabled, onLayoutChange = () => {} 
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       title.textContent = trigger.dataset.setupPhoto;
       image.alt = trigger.querySelector('img').alt;
+      image.src = trigger.href;
       try {
         dialog.showModal();
       } catch { return; } // Preserve the direct image link if the modal is unavailable.
       event.preventDefault();
       activeTrigger = trigger;
-      image.src = trigger.href;
+      closeButton.focus({ preventScroll: true });
       html.classList.add('photo-viewer-open');
       // Flush the initial opacity so CSS can animate into the open state.
       dialog.getBoundingClientRect();

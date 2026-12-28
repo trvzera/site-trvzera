@@ -14,12 +14,6 @@ for (const [source, name, widths, quality] of [
   for (const width of widths) await webp(sharp(source).rotate().resize({ width, withoutEnlargement: true }), `${name}-${width}`, quality);
 }
 
-// Match the original 16:9 card's 50% / 76% crop; the modal keeps the whole photo.
-for (const width of [320, 384, 640, 768]) {
-  await webp(sharp('img/setup.jpeg').rotate().extract({ left: 0, top: 450, width: 768, height: 432 }).resize({ width }), `setup-preview-${width}`);
-}
-await webp(sharp('img/setup.jpeg').rotate(), 'setup-full', 88);
-
 for (const [source, name] of [
   ['img/setup-atual.jpg', 'setup-atual'],
   ['img/setup-pegboard.jpg', 'setup-pegboard'],

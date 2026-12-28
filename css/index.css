@@ -104,9 +104,6 @@ h2 { font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.18; letter-spacing
 .setup-photo-link { display: block; position: relative; border-radius: 18px; overflow: hidden; cursor: zoom-in; }
 .photo-setup { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 76%; transition: transform .3s ease; }
 .photo-pegboard { aspect-ratio: 1; object-position: 50% 50%; }
-.setup-photo-archive { display: inline-flex; align-items: center; gap: 10px; margin-top: 12px; padding: 4px 12px 4px 4px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-size: .8125rem; transition: background-color var(--hover-duration) ease, border-color var(--hover-duration) ease; }
-.setup-photo-archive img { width: 56px; height: 36px; object-fit: cover; border-radius: 8px; }
-.setup-photo-archive:focus-visible { background: var(--hover); border-color: var(--link-blue); }
 .photo-zoom-hint { position: absolute; bottom: 12px; right: 12px; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 99px; background: rgba(9, 9, 11, .78); color: #fff; font-size: .75rem; line-height: 1.3; pointer-events: none; transition: background-color .3s ease, transform .3s ease; }
 .photo-zoom-hint svg { width: 16px; height: 16px; }
 .setup-photo-link:focus-visible .photo-setup { transform: scale(1.025); }
@@ -141,7 +138,6 @@ html.photo-viewer-open { overflow: hidden; scrollbar-gutter: stable; }
   .social-link-portfolio .link-icon { background: linear-gradient(145deg, var(--accent-tint), transparent), var(--glass-fill); }
 }
 @media (hover: hover) {
-  .setup-photo-archive:hover { background: var(--hover); border-color: var(--link-blue); }
   .setup-photo-link:hover .photo-setup { transform: scale(1.025); }
   .setup-photo-link:hover .photo-zoom-hint { background-color: var(--link-blue); transform: translateY(-2px); }
   .photo-viewer-close:hover { background-color: rgba(255, 255, 255, .2); }

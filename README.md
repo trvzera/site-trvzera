@@ -8,7 +8,7 @@ A identidade exibida é **trvzera.**, incluindo apresentação, metadados e roda
 
 Use o Live Server do editor ou rode `python3 tools/serve.py` na raiz. Abra `http://127.0.0.1:8088`. O servidor incluído aceita as requisições simultâneas de imagens feitas pelo Lighthouse, evitando resets da fila pequena do servidor padrão do Python.
 
-Para editar CSS ou JavaScript, instale as ferramentas uma vez com `npm ci` e execute `npm run build` após as alterações. O build gera `css/site.min.css`, `js/main.min.js` e os módulos `.min.js`, além de atualizar o pequeno inicializador de tema embutido no HTML. O conteúdo de `index.html` continua editável diretamente. Os arquivos de origem permanecem legíveis.
+Para editar CSS ou JavaScript, instale as ferramentas uma vez com `npm ci` e execute `npm run build` após as alterações. O build gera `css/site.min.css`, `js/main.min.js` e o módulo de Lottie. O HTML recebe as versões dos arquivos compilados para que o navegador carregue os estilos e scripts do build atual. O conteúdo de `index.html` continua editável diretamente. Os arquivos de origem permanecem legíveis.
 
 ## Editar conteúdo
 
@@ -63,7 +63,6 @@ As duas playlists estão em `music-section`, com links diretos para o Apple Musi
 - `img/giovanni2.jpeg`: foto pessoal na seção sobre mim, em 4:5.
 - `img/setup-atual.jpg`: foto principal do setup, com a mesa, os monitores e o PS5.
 - `img/setup-pegboard.jpg`: detalhe das figuras e dos controles, ao lado da lista de decoração.
-- `img/setup.jpeg`: foto anterior, disponível em uma miniatura abaixo da foto atual.
 - `img/Frieren-2.jpg`: detalhe visual ao lado da introdução das tier lists, com tamanho menor no celular.
 
 Os arquivos de `img/`, `jogos_img/`, `animes_img/` e `musicas_img/` são os originais. O site carrega as versões menores de `assets/images/`, com `srcset` para escolher a resolução adequada à tela. Após substituir uma foto ou capa, execute `npm run images` e `npm run build`.

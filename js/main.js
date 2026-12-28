@@ -1,3 +1,5 @@
+import { createPhotoViewer } from './components/photo-viewer.js';
+
 (() => {
   const html = document.documentElement;
   const header = document.querySelector('.site-header');
@@ -377,9 +379,5 @@
     }).catch(() => {});
   }
   animationIntentEvents.forEach(event => window.addEventListener(event, initializeInteractiveAnimations, { once: true, passive: true }));
-  if (document.getElementById('setup-photo-viewer')) {
-    import('./components/photo-viewer.js').then(({ createPhotoViewer }) => {
-      createPhotoViewer({ isMotionDisabled: motionDisabled, onLayoutChange: scheduleUpdate });
-    }).catch(() => {});
-  }
+  createPhotoViewer({ isMotionDisabled: motionDisabled, onLayoutChange: scheduleUpdate });
 })();
